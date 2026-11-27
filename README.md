@@ -17,3 +17,13 @@ gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu:minimize,m
 
 ## Convert file.pfx to base64
 openssl base64 -in tu_certificado.pfx -out pfx_base64.txt
+
+
+
+# Fedora kernel limit
+```bash
+## Delete old kernels
+$ sudo dnf remove $(dnf repoquery --installonly --latest-limit=-1 -q)
+## Verify space in /boot
+$ df -h /boot
+```
